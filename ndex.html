@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စားဘဲလေး KITCHEN | SarBaeLay Kitchen</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (English) & Noto Sans Myanmar (Burmese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8EE',
+            surface: '#FFFDF9',
+            cinnamon: '#5D3A1A',
+            mutedBrown: '#8A6B4E',
+            amberDuck: '#E89B2D',
+            amberSoft: '#F5B952',
+            availGreen: '#1E7E4E',
+            availGreenBg: '#E6F4EC',
+            unavailRed: '#B83A3A',
+            unavailRedBg: '#FBEAEA',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'sans-serif'],
+            myanmar: ['"Noto Sans Myanmar"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 32px rgba(93, 58, 26, 0.08)',
+            card: '0 4px 18px rgba(93, 58, 26, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+      background-color: #FDF8EE;
+      color: #5D3A1A;
+    }
+    body {
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF8EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9C3A9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8A6B4E;
+    }
+    .page-fade {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Owner Availability Toggle Switch */
+    .toggle-checkbox:checked + .toggle-track {
+      background-color: #1E7E4E;
+    }
+    .toggle-checkbox:checked + .toggle-track .toggle-knob {
+      transform: translateX(1.25rem);
+    }
+  </style>
+</head>
+<body class="bg-cream text-cinnamon min-h-screen flex flex-col selection:bg-amberDuck/30">
+
+  <!-- ===================================================================== -->
+  <!-- EMBEDDED PUBLISHED SITE DATA (JSON)                                   -->
+  <!-- Public visitors ALWAYS render directly from this block.               -->
+  <!-- Owner Edit Mode (?edit=1) updates this block on "Export index.html".  -->
+  <!-- ===================================================================== -->
+  <script id="site-data" type="application/json">
+{
+  "business": {
+    "nameMM": "စားဘဲလေး KITCHEN",
+    "nameEN": "SarBaeLay Kitchen",
+    "tagline": "Fresh, healthy meals—delivered fast to your door.",
+    "openingHours": "4:00 PM – 1:00 AM Daily",
+    "openHour24": 16,
+    "closeHour24": 1,
+    "phone": "09773731328",
+    "facebookName": "SarBaeLay Kitchen",
+    "facebookUrl": "https://www.facebook.com/search/top?q=SarBaeLay%20Kitchen",
+    "tiktokName": "SarBaeLay Kitchen",
+    "tiktokUrl": "https://www.tiktok.com/search?q=SarBaeLay%20Kitchen",
+    "howToOrder": "Browse our available dishes and add-ons below, then place your order directly via Phone, Facebook, or TikTok.",
+    "customLogoDataUrl": "",
+    "customQrDataUrl": ""
+  },
+  "layout": {
+    "menuView": "grid",
+    "gridCols": 2
+  },
+  "menuItems": [
+    {
+      "id": "dish-1",
+      "nameMM": "လက်ဖက်ထမင်း",
+      "nameEN": "Lahpet Htamin with Half-Fried Egg",
+      "description": "Steamed rice tossed with fermented tea leaves, crispy yellow split peas, roasted peanuts, sesame seeds, fried garlic, topped with a crispy-edged half-fried egg.",
+      "price": 5500,
+      "category": "Rice Dishes",
+      "available": true,
+      "svgKey": "lahpet",
+      "customImage": ""
+    },
+    {
+      "id": "dish-2",
+      "nameMM": "မြန်မာထမင်းကြော်",
+      "nameEN": "Burmese Fried Rice with ပဲပြုတ်",
+      "description": "Traditional fragrant Burmese fried rice with boiled vatana peas (ပဲပြုတ်), crispy fried shallots, balachaung, garlic, chilies, and a fried egg.",
+      "price": 5000,
+      "category": "Rice Dishes",
+      "available": true,
+      "svgKey": "friedrice",
+      "customImage": ""
+    },
+    {
+      "id": "dish-3",
+      "nameMM": "ကြက်ဥလိပ်",
+      "nameEN": "Rolled Omelette",
+      "description": "Fluffy layered rolled omelette seasoned with finely chopped scallions and carrots, neatly sliced.",
+      "price": 3500,
+      "category": "Sides & Snacks",
+      "available": true,
+      "svgKey": "omelette",
+      "customImage": ""
+    },
+    {
+      "id": "dish-4",
+      "nameMM": "Classic Cheese Burger",
+      "nameEN": "ချိစ်ဘာဂါ",
+      "description": "Juicy grilled patty topped with melted cheddar cheese, fresh lettuce, ripe tomatoes, pickles, and signature sauce on a toasted sesame bun.",
+      "price": 7500,
+      "category": "Burgers",
+      "available": true,
+      "svgKey": "burger",
+      "customImage": ""
+    }
+  ],
+  "addons": [
+    {
+      "id": "addon-1",
+      "nameEN": "Half-Fried Egg",
+      "nameMM": "ကြက်ဥကြော်",
+      "price": 1000,
+      "available": true
+    },
+    {
+      "id": "addon-2",
+      "nameEN": "Extra Balachaung",
+      "nameMM": "ဘာလချောင်အပို",
+      "price": 1000,
+      "available": true
+    },
+    {
+      "id": "addon-3",
+      "nameEN": "Extra Boiled Peas",
+      "nameMM": "ပဲပြုတ်အပို",
+      "price": 1000,
+      "available": true
+    },
+    {
+      "id": "addon-4",
+      "nameEN": "Extra Melted Cheese",
+      "nameMM": "ချိစ်အပို",
+      "price": 1500,
+      "available": true
+    },
+    {
+      "id": "addon-5",
+      "nameEN": "Crispy Fried Shallots",
+      "nameMM": "ကြက်သွန်ကြော်",
+      "price": 500,
+      "available": true
+    },
+    {
+      "id": "addon-6",
+      "nameEN": "Extra Pickled Tea Leaf Mix",
+      "nameMM": "လက်ဖက်အပို",
+      "price": 1000,
+      "available": false
+    }
+  ]
+}
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- SECRET OWNER EDIT TOOLBAR (Only rendered when URL has ?edit=1)        -->
+  <!-- Completely hidden from public visitors at normal URLs.                -->
+  <!-- ===================================================================== -->
+  <div id="owner-toolbar" class="hidden sticky top-0 z-50 bg-cinnamon text-cream border-b border-amberDuck/30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amberDuck text-cinnamon font-extrabold text-xs uppercase tracking-wide">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+          Owner Edit Mode
+        </span>
+        <span id="preview-status-hint" class="hidden text-xs font-semibold text-amberSoft">Previewing as Customer</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openBusinessModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-semibold transition text-xs">
+          Edit Business &amp; Contact
+        </button>
+        <button onclick="openLayoutModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-semibold transition text-xs">
+          Layout
+        </button>
+        <button onclick="openDishModal(null)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-semibold transition text-xs">
+          + Add Dish
+        </button>
+        <button onclick="openAddonModal(null)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-semibold transition text-xs">
+          + Add Add-on
+        </button>
+        <button id="preview-customer-btn" onclick="toggleCustomerPreview()" class="px-3 py-1.5 rounded-xl bg-surface/95 hover:bg-surface text-cinnamon font-bold transition text-xs">
+          Preview as Customer
+        </button>
+        <button onclick="exportIndexHTML()" class="px-3.5 py-1.5 rounded-xl bg-amberDuck hover:bg-amberSoft text-cinnamon font-extrabold transition text-xs shadow-sm inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          Export index.html
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC STICKY HEADER (Clean — ZERO Owner Edit buttons)                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-cinnamon/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group min-w-0">
+        <div id="nav-logo-container" class="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-cinnamon/15 bg-surface transition-transform group-hover:scale-105">
+          <!-- Rendered dynamically -->
+        </div>
+        <div class="min-w-0">
+          <div id="nav-brand-mm" class="font-myanmar font-bold text-base sm:text-lg leading-tight text-cinnamon truncate">စားဘဲလေး KITCHEN</div>
+          <div id="nav-brand-en" class="text-xs font-semibold tracking-wider uppercase text-mutedBrown truncate">SarBaeLay Kitchen</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-surface p-1 rounded-full border border-cinnamon/10 shadow-sm">
+        <button id="nav-btn-home" onclick="navigateTo('home')" class="px-5 py-2 rounded-full text-sm font-bold transition">
+          Home &amp; Contact
+        </button>
+        <button id="nav-btn-menu" onclick="navigateTo('menu')" class="px-5 py-2 rounded-full text-sm font-bold transition">
+          Menu &amp; Add-ons
+        </button>
+      </nav>
+
+      <!-- Direct Call to Order CTA -->
+      <a id="header-call-btn" href="tel:09773731328" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cinnamon hover:bg-cinnamon/90 text-cream text-xs sm:text-sm font-bold shadow-sm transition active:scale-95 flex-shrink-0">
+        <svg class="w-4 h-4 text-amberSoft" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+        <span class="hidden sm:inline">Call to Order</span>
+        <span class="sm:hidden">Call</span>
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden px-4 pb-3 flex gap-2">
+      <button id="mob-btn-home" onclick="navigateTo('home')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition text-center">
+        Home &amp; Contact
+      </button>
+      <button id="mob-btn-menu" onclick="navigateTo('menu')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition text-center">
+        Menu &amp; Add-ons
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME & CONTACT (#home)                                      -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-fade space-y-12">
+
+      <!-- Warm Hero Section -->
+      <div class="relative overflow-hidden bg-surface rounded-3xl p-6 sm:p-10 md:p-12 shadow-soft border border-cinnamon/10">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amberDuck/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amberSoft/15 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <!-- Circular Duck Chef Logo -->
+          <div class="flex flex-col items-center flex-shrink-0">
+            <div id="hero-logo-container" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full shadow-soft border-4 border-cream bg-cream overflow-hidden flex items-center justify-center">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Brand Details & Direct Order Actions -->
+          <div class="flex-1 text-center md:text-left space-y-4">
+            <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span id="live-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-availGreenBg text-availGreen">
+                <span class="w-2 h-2 rounded-full bg-availGreen animate-pulse"></span>
+                Open Now
+              </span>
+              <span id="hero-hours-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cream text-mutedBrown border border-cinnamon/10">
+                <svg class="w-3.5 h-3.5 text-amberDuck" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>4:00 PM – 1:00 AM Daily</span>
+              </span>
+            </div>
+
+            <div>
+              <h1 id="hero-title-mm" class="font-myanmar text-3xl sm:text-5xl font-bold text-cinnamon tracking-tight leading-tight">စားဘဲလေး KITCHEN</h1>
+              <p id="hero-subtitle-en" class="text-base sm:text-lg font-extrabold tracking-[0.2em] uppercase text-amberDuck mt-1.5">SarBaeLay Kitchen</p>
+            </div>
+
+            <p id="hero-tagline" class="text-base sm:text-lg text-mutedBrown max-w-xl mx-auto md:mx-0 leading-relaxed">
+              Fresh, healthy meals—delivered fast to your door.
+            </p>
+
+            <!-- Primary CTA + Direct Order Buttons -->
+            <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button onclick="navigateTo('menu')" class="px-6 py-3.5 rounded-2xl bg-cinnamon hover:bg-cinnamon/90 text-cream font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition active:scale-95 inline-flex items-center gap-2">
+                <span>View Available Menu</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <a id="hero-call-btn" href="tel:09773731328" class="px-4 py-3.5 rounded-2xl bg-amberDuck hover:bg-amberSoft text-cinnamon font-bold text-sm transition inline-flex items-center gap-2 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                <span>Call Now</span>
+              </a>
+
+              <a id="hero-fb-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 rounded-2xl bg-cream hover:bg-amberDuck/15 border border-cinnamon/15 text-cinnamon font-bold text-sm transition inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                <span>Facebook</span>
+              </a>
+
+              <a id="hero-tt-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 rounded-2xl bg-cream hover:bg-amberDuck/15 border border-cinnamon/15 text-cinnamon font-bold text-sm transition inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-cinnamon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                <span>TikTok</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Dishes Preview -->
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-cinnamon">Signature Dishes</h2>
+            <p class="text-sm text-mutedBrown mt-0.5">Freshly prepared highlights — check full availability &amp; add-ons</p>
+          </div>
+          <button onclick="navigateTo('menu')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-amberDuck/15 hover:bg-amberDuck/30 text-cinnamon text-sm font-bold transition whitespace-nowrap">
+            See Full Menu &amp; Add-ons →
+          </button>
+        </div>
+
+        <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Direct Contact & Order Channels Section -->
+      <div class="space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-cinnamon">Direct Contact &amp; Order Channels</h2>
+          <p id="home-order-note" class="text-sm text-mutedBrown mt-0.5">We take all orders directly via Phone, Facebook, and TikTok.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Clickable Contact Cards -->
+          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <!-- Phone Order Card -->
+            <div class="sm:col-span-2 bg-surface rounded-2xl p-5 sm:p-6 shadow-card border border-cinnamon/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="p-3 rounded-2xl bg-amberDuck/15 text-amberDuck flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-mutedBrown">Phone Order</div>
+                  <a id="contact-phone-link" href="tel:09773731328" class="text-2xl font-extrabold text-cinnamon hover:text-amberDuck transition">09773731328</a>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="copyPhoneNumber()" class="px-4 py-2.5 rounded-xl border border-cinnamon/15 bg-cream hover:bg-amberDuck/15 text-cinnamon text-xs font-bold transition">
+                  Copy Number
+                </button>
+                <a id="contact-phone-btn" href="tel:09773731328" class="px-5 py-2.5 rounded-xl bg-cinnamon hover:bg-cinnamon/90 text-cream text-xs font-bold transition shadow-sm">
+                  Call Now
+                </a>
+              </div>
+            </div>
+
+            <!-- Facebook Card -->
+            <div class="bg-surface rounded-2xl p-5 shadow-card border border-cinnamon/10 flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-mutedBrown">Facebook</div>
+                  <div id="contact-fb-name" class="text-base font-extrabold text-cinnamon truncate">SarBaeLay Kitchen</div>
+                </div>
+              </div>
+              <a id="contact-fb-link" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#1877F2]/10 hover:bg-[#1877F2] text-[#1877F2] hover:text-white font-bold text-xs text-center transition inline-flex items-center justify-center gap-1.5">
+                <span>Message to Order</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+
+            <!-- TikTok Card -->
+            <div class="bg-surface rounded-2xl p-5 shadow-card border border-cinnamon/10 flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-cinnamon/10 text-cinnamon flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-mutedBrown">TikTok</div>
+                  <div id="contact-tt-name" class="text-base font-extrabold text-cinnamon truncate">SarBaeLay Kitchen</div>
+                </div>
+              </div>
+              <a id="contact-tt-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-cinnamon/10 hover:bg-cinnamon text-cinnamon hover:text-cream font-bold text-xs text-center transition inline-flex items-center justify-center gap-1.5">
+                <span>Visit &amp; Order</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Scan for Live Menu QR Code Card -->
+          <div class="bg-surface rounded-2xl p-6 shadow-card border border-cinnamon/10 flex flex-col items-center justify-center text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amberDuck mb-3">Scan for Live Menu</div>
+            <div id="qr-image-container" class="w-36 h-36 rounded-2xl bg-cream p-2.5 border border-cinnamon/10 flex items-center justify-center overflow-hidden">
+              <!-- Rendered dynamically -->
+            </div>
+            <p class="mt-3.5 text-sm font-bold text-cinnamon">Please scan to see our available menus</p>
+            <button onclick="navigateTo('menu')" class="mt-1 text-xs font-bold text-amberDuck hover:underline">
+              Or tap here to open Menu (#menu)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: MENU & ADD-ONS (#menu)                                      -->
+    <!-- =================================================================== -->
+    <section id="page-menu" class="hidden page-fade space-y-8">
+
+      <!-- Menu Header, Live Counters, How-to-Order Strip, Search & Filters -->
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-card border border-cinnamon/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-cinnamon">Menu &amp; Add-ons</h1>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dishes-avail-counter" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-availGreenBg text-availGreen">
+                <span class="w-2 h-2 rounded-full bg-availGreen"></span>
+                4 Dishes Available Now
+              </span>
+              <span id="addons-avail-counter" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cream text-cinnamon border border-cinnamon/15">
+                5 Add-ons Available
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Editable "How to Order" Strip -->
+        <div class="rounded-2xl bg-cream border border-amberDuck/30 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amberDuck">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+              How to Order
+            </div>
+            <p id="menu-how-to-order-text" class="text-sm font-semibold text-cinnamon">
+              Browse our available dishes and add-ons below, then place your order directly via Phone, Facebook, or TikTok.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            <a id="menu-strip-call" href="tel:09773731328" class="px-4 py-2.5 rounded-xl bg-cinnamon hover:bg-cinnamon/90 text-cream text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-amberSoft" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <span id="menu-strip-call-label">Call 09773731328</span>
+            </a>
+            <a id="menu-strip-fb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/25 text-xs font-bold transition">
+              Facebook
+            </a>
+            <a id="menu-strip-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-cinnamon text-cinnamon hover:text-cream border border-cinnamon/20 text-xs font-bold transition">
+              TikTok
+            </a>
+          </div>
+        </div>
+
+        <!-- Search, Category Pills & Availability Filter Toggle -->
+        <div class="space-y-3">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-mutedBrown absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              <input id="menu-search" type="text" oninput="renderMenu()" placeholder="Search dishes in Burmese or English..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-cinnamon/15 text-sm text-cinnamon placeholder:text-mutedBrown/70 focus:outline-none focus:ring-2 focus:ring-amberDuck" />
+            </div>
+
+            <!-- Availability Filter Toggle -->
+            <div class="inline-flex rounded-xl bg-cream p-1 border border-cinnamon/15 self-start md:self-auto">
+              <button id="avail-filter-all" onclick="setAvailabilityFilter(false)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">All Items</button>
+              <button id="avail-filter-only" onclick="setAvailabilityFilter(true)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Available Now Only</button>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div id="menu-category-pills" class="flex flex-wrap gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dishes Grid / List -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold text-cinnamon">Main Dishes</h2>
+          <span id="menu-showing-count" class="text-xs font-semibold text-mutedBrown">Showing 4 items</span>
+        </div>
+        <div id="menu-items-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Dedicated Add-on Options Section -->
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 shadow-card border border-cinnamon/10 space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-cinnamon">Add-on Options</h2>
+          <p class="text-sm text-mutedBrown mt-0.5">Let us know which available add-ons you would like when calling or messaging us.</p>
+        </div>
+
+        <div id="addons-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Bottom "Ready to Order?" Callout Banner -->
+      <div class="bg-cinnamon text-cream rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="text-center md:text-left space-y-1">
+          <h3 class="text-lg sm:text-xl font-extrabold">Ready to Order?</h3>
+          <p class="text-xs sm:text-sm text-cream/80">Call us directly or message your dish &amp; add-on choices on Facebook or TikTok.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 flex-shrink-0">
+          <a id="bottom-call-link" href="tel:09773731328" class="px-5 py-3 rounded-xl bg-amberDuck hover:bg-amberSoft text-cinnamon font-extrabold text-xs sm:text-sm transition shadow-sm">
+            Call 09773731328
+          </a>
+          <a id="bottom-fb-link" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-bold text-xs sm:text-sm transition">
+            Message on Facebook
+          </a>
+          <a id="bottom-tt-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-cream font-bold text-xs sm:text-sm transition">
+            Order via TikTok
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="mt-10 border-t border-cinnamon/10 bg-surface/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedBrown">
+      <div class="font-medium text-center sm:text-left">
+        © <span id="footer-year"></span> <span id="footer-brand">စားဘဲလေး KITCHEN (SarBaeLay Kitchen)</span>. All rights reserved.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-cinnamon font-bold">Home &amp; Contact</a>
+        <a href="#menu" onclick="navigateTo('menu'); return false;" class="hover:text-cinnamon font-bold">Menu &amp; Add-ons</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER MODAL: EDIT BUSINESS & CONTACT                                  -->
+  <!-- ===================================================================== -->
+  <div id="business-modal" class="hidden fixed inset-0 z-50 bg-cinnamon/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-cinnamon/10 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-cinnamon">Edit Business &amp; Contact</h3>
+        <button onclick="closeModal('business-modal')" class="p-2 rounded-full hover:bg-cream text-mutedBrown">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Burmese Business Name</label>
+            <input id="edit-biz-mm" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">English Business Name</label>
+            <input id="edit-biz-en" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">Tagline</label>
+          <input id="edit-biz-tagline" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Opening Hours</label>
+            <input id="edit-biz-hours" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Phone Number</label>
+            <input id="edit-biz-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">How-to-Order Banner Text</label>
+          <textarea id="edit-biz-how-to-order" rows="2" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Facebook Display Name</label>
+            <input id="edit-biz-fb-name" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Facebook URL</label>
+            <input id="edit-biz-fb-url" type="url" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">TikTok Display Name</label>
+            <input id="edit-biz-tt-name" type="text" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">TikTok URL</label>
+            <input id="edit-biz-tt-url" type="url" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-cinnamon/10">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Upload / Replace Logo</label>
+            <input id="edit-biz-logo-file" type="file" accept="image/*" onchange="handleCompressedImageUpload(event, 'logo')" class="w-full text-xs" />
+            <button type="button" onclick="clearCustomAsset('logo')" class="mt-1.5 text-xs font-semibold text-unavailRed hover:underline">Restore Default Duck SVG</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Upload / Replace Menu QR</label>
+            <input id="edit-biz-qr-file" type="file" accept="image/*" onchange="handleCompressedImageUpload(event, 'qr')" class="w-full text-xs" />
+            <button type="button" onclick="clearCustomAsset('qr')" class="mt-1.5 text-xs font-semibold text-unavailRed hover:underline">Restore Default QR SVG</button>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-cinnamon/10 bg-cream/70 flex justify-end gap-2">
+        <button onclick="closeModal('business-modal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-mutedBrown hover:bg-cinnamon/10">Cancel</button>
+        <button onclick="saveBusinessModal()" class="px-5 py-2 rounded-xl bg-cinnamon text-cream text-sm font-bold hover:bg-cinnamon/90">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER MODAL: LAYOUT CONTROLS                                          -->
+  <!-- ===================================================================== -->
+  <div id="layout-modal" class="hidden fixed inset-0 z-50 bg-cinnamon/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cinnamon/10 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-cinnamon">Layout Controls</h3>
+        <button onclick="closeModal('layout-modal')" class="p-2 rounded-full hover:bg-cream text-mutedBrown">✕</button>
+      </div>
+      <div class="p-6 space-y-5 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown uppercase tracking-wider mb-2">Menu View Style</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="layout-view-grid" onclick="setLayoutOption('menuView', 'grid')" class="py-2.5 rounded-xl border font-bold text-xs transition">Grid View</button>
+            <button id="layout-view-list" onclick="setLayoutOption('menuView', 'list')" class="py-2.5 rounded-xl border font-bold text-xs transition">List View</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown uppercase tracking-wider mb-2">Desktop Grid Columns</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="layout-col-2" onclick="setLayoutOption('gridCols', 2)" class="py-2.5 rounded-xl border font-bold text-xs transition">2 Columns</button>
+            <button id="layout-col-3" onclick="setLayoutOption('gridCols', 3)" class="py-2.5 rounded-xl border font-bold text-xs transition">3 Columns</button>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-cinnamon/10 bg-cream/70 flex justify-end">
+        <button onclick="closeModal('layout-modal')" class="px-5 py-2 rounded-xl bg-cinnamon text-cream text-sm font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER MODAL: ADD / EDIT DISH                                          -->
+  <!-- ===================================================================== -->
+  <div id="dish-modal" class="hidden fixed inset-0 z-50 bg-cinnamon/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-cinnamon/10 flex items-center justify-between">
+        <h3 id="dish-modal-title" class="text-lg font-extrabold text-cinnamon">Edit Dish</h3>
+        <button onclick="closeModal('dish-modal')" class="p-2 rounded-full hover:bg-cream text-mutedBrown">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        <input id="edit-dish-id" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Primary Name (Burmese / Main)</label>
+            <input id="edit-dish-mm" type="text" placeholder="e.g., လက်ဖက်ထမင်း" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Secondary Name (English / Alt)</label>
+            <input id="edit-dish-en" type="text" placeholder="e.g., Lahpet Htamin" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">Short Description</label>
+          <textarea id="edit-dish-desc" rows="3" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Price (MMK)</label>
+            <input id="edit-dish-price" type="number" min="0" step="100" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mutedBrown mb-1">Category</label>
+            <input id="edit-dish-cat" list="category-suggestions" type="text" placeholder="Rice Dishes" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+            <datalist id="category-suggestions">
+              <option value="Rice Dishes"></option>
+              <option value="Sides & Snacks"></option>
+              <option value="Burgers"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-cinnamon/10 space-y-2">
+          <label class="block text-xs font-bold text-mutedBrown">Dish Photo (Upload Real Photo or Paste Image URL)</label>
+          <input id="edit-dish-photo-url" type="text" placeholder="https://... or upload photo below" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60 text-xs" />
+          <div class="flex items-center justify-between gap-2">
+            <input id="edit-dish-photo-file" type="file" accept="image/*" onchange="handleCompressedImageUpload(event, 'dish')" class="w-full text-xs" />
+            <button type="button" onclick="document.getElementById('edit-dish-photo-url').value=''; showToast('Cleared photo — will use illustration.');" class="text-xs font-semibold text-unavailRed hover:underline whitespace-nowrap">Clear Photo</button>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer pt-1">
+          <input id="edit-dish-available" type="checkbox" class="w-4 h-4 accent-availGreen" />
+          <span class="font-bold text-cinnamon">Available Now</span>
+        </label>
+      </div>
+      <div class="px-6 py-4 border-t border-cinnamon/10 bg-cream/70 flex justify-between items-center">
+        <button id="delete-dish-btn" onclick="deleteDishById(document.getElementById('edit-dish-id').value); closeModal('dish-modal');" class="px-3 py-2 rounded-xl text-xs font-bold text-unavailRed hover:bg-unavailRedBg">Delete Dish</button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('dish-modal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-mutedBrown hover:bg-cinnamon/10">Cancel</button>
+          <button onclick="saveDishModal()" class="px-5 py-2 rounded-xl bg-cinnamon text-cream text-sm font-bold hover:bg-cinnamon/90">Save Dish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER MODAL: ADD / EDIT ADD-ON                                        -->
+  <!-- ===================================================================== -->
+  <div id="addon-modal" class="hidden fixed inset-0 z-50 bg-cinnamon/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cinnamon/10 flex items-center justify-between">
+        <h3 id="addon-modal-title" class="text-lg font-extrabold text-cinnamon">Edit Add-on</h3>
+        <button onclick="closeModal('addon-modal')" class="p-2 rounded-full hover:bg-cream text-mutedBrown">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm">
+        <input id="edit-addon-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">English Name</label>
+          <input id="edit-addon-en" type="text" placeholder="e.g., Half-Fried Egg" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">Burmese Name</label>
+          <input id="edit-addon-mm" type="text" placeholder="e.g., ကြက်ဥကြော်" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mutedBrown mb-1">Additional Price (MMK)</label>
+          <input id="edit-addon-price" type="number" min="0" step="100" class="w-full px-3 py-2 rounded-xl border border-cinnamon/20 bg-cream/60" />
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="edit-addon-available" type="checkbox" class="w-4 h-4 accent-availGreen" />
+          <span class="font-bold text-cinnamon">Available Now</span>
+        </label>
+      </div>
+      <div class="px-6 py-4 border-t border-cinnamon/10 bg-cream/70 flex justify-between items-center">
+        <button id="delete-addon-btn" onclick="deleteAddonById(document.getElementById('edit-addon-id').value); closeModal('addon-modal');" class="px-3 py-2 rounded-xl text-xs font-bold text-unavailRed hover:bg-unavailRedBg">Delete</button>
+        <div class="flex gap-2">
+          <button onclick="closeModal('addon-modal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-mutedBrown hover:bg-cinnamon/10">Cancel</button>
+          <button onclick="saveAddonModal()" class="px-5 py-2 rounded-xl bg-cinnamon text-cream text-sm font-bold">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-5 py-3 rounded-2xl bg-cinnamon text-cream text-sm font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <span id="toast-msg">Copied!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // SECRET OWNER EDIT MODE CHECK (?edit=1 ONLY)
+    // Always defaults to false for all public visitors.
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasEditParam = urlParams.get("edit") === "1";
+
+    // isEditMode is ONLY true when ?edit=1 is present in the URL.
+    let isEditMode = false;
+    let isPreviewingCustomer = false;
+
+    // Public visitors ALWAYS read directly from the embedded <script id="site-data"> JSON.
+    let siteConfig = loadEmbeddedSiteData();
+    let currentPage = "home";
+    let activeCategory = "All";
+    let onlyAvailableFilter = false;
+
+    function loadEmbeddedSiteData() {
+      try {
+        const el = document.getElementById("site-data");
+        if (el && el.textContent.trim()) {
+          return JSON.parse(el.textContent);
+        }
+      } catch (err) {
+        console.error("Failed to parse embedded site-data JSON:", err);
+      }
+      return { business: {}, layout: { menuView: "grid", gridCols: 2 }, menuItems: [], addons: [] };
+    }
+
+    function showOwnerControls() {
+      return isEditMode && !isPreviewingCustomer;
+    }
+
+    // =========================================================================
+    // CUSTOM INLINE SVG ASSETS (DUCK CHEF LOGO, QR CODE, AND 4 FOOD PLATES)
+    // =========================================================================
+    function getLogoSVG(brandName, phone) {
+      const uid = "logo_" + Math.random().toString(36).slice(2, 7);
+      return `
+        <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="${uid}_top" d="M 30,110 A 80,80 0 1,1 190,110" />
+            <path id="${uid}_bot" d="M 193,114 A 83,83 0 0,1 27,114" />
+          </defs>
+          <circle cx="110" cy="110" r="106" fill="#FDF8EE" stroke="#5D3A1A" stroke-width="4"/>
+          <circle cx="110" cy="110" r="98" fill="none" stroke="#E89B2D" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text fill="#5D3A1A" font-size="16" font-weight="700" letter-spacing="1.1">
+            <textPath href="#${uid}_top" startOffset="50%" text-anchor="middle">${escapeHtml(brandName)}</textPath>
+          </text>
+          <text fill="#5D3A1A" font-size="14.5" font-weight="700" letter-spacing="1.6">
+            <textPath href="#${uid}_bot" startOffset="50%" text-anchor="middle">${escapeHtml(phone)}</textPath>
+          </text>
+          <!-- Chef Hat -->
+          <path d="M92 67 C85 52 98 44 108 50 C115 41 132 45 132 57 C142 58 143 70 132 74 L95 74 Z" fill="#FFFDF9" stroke="#5D3A1A" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="95" y="70" width="37" height="9" rx="3" fill="#FDF8EE" stroke="#5D3A1A" stroke-width="2.2"/>
+          <!-- Duck Body & Head -->
+          <ellipse cx="116" cy="134" rx="28" ry="26" fill="#F5B952" stroke="#5D3A1A" stroke-width="2.5"/>
+          <circle cx="112" cy="95" r="20" fill="#F5B952" stroke="#5D3A1A" stroke-width="2.5"/>
+          <!-- Beak -->
+          <path d="M93 95 C80 96 77 104 89 106 C95 107 101 104 102 100 Z" fill="#E87A24" stroke="#5D3A1A" stroke-width="2.2"/>
+          <!-- Eye -->
+          <circle cx="106" cy="92" r="2.7" fill="#5D3A1A"/>
+          <!-- White Apron -->
+          <path d="M96 117 L131 117 L134 152 C122 158 105 158 93 152 Z" fill="#FFFDF9" stroke="#5D3A1A" stroke-width="2.2"/>
+          <!-- Wing holding Whisk -->
+          <path d="M97 124 C87 124 83 132 88 138 C93 141 99 138 101 133" fill="#F5B952" stroke="#5D3A1A" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="77" y1="115" x2="86" y2="134" stroke="#8A6B4E" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="73" cy="102" rx="7.5" ry="13.5" transform="rotate(-20 73 102)" fill="none" stroke="#5D3A1A" stroke-width="2"/>
+          <line x1="72" y1="90" x2="77" y2="114" stroke="#5D3A1A" stroke-width="1.5"/>
+          <!-- Duck Feet -->
+          <path d="M106 159 L104 170 L95 172 M123 159 L125 170 L134 172" stroke="#E87A24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function getQrSVG() {
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" rx="10" fill="#FFFFFF"/>
+          <rect x="10" y="10" width="28" height="28" rx="4" fill="none" stroke="#5D3A1A" stroke-width="5"/>
+          <rect x="18" y="18" width="12" height="12" rx="2" fill="#5D3A1A"/>
+          <rect x="82" y="10" width="28" height="28" rx="4" fill="none" stroke="#5D3A1A" stroke-width="5"/>
+          <rect x="90" y="18" width="12" height="12" rx="2" fill="#5D3A1A"/>
+          <rect x="10" y="82" width="28" height="28" rx="4" fill="none" stroke="#5D3A1A" stroke-width="5"/>
+          <rect x="18" y="90" width="12" height="12" rx="2" fill="#5D3A1A"/>
+          <g fill="#5D3A1A">
+            <rect x="46" y="12" width="8" height="8" rx="1"/>
+            <rect x="60" y="12" width="8" height="8" rx="1"/>
+            <rect x="46" y="26" width="14" height="8" rx="1"/>
+            <rect x="68" y="26" width="6" height="12" rx="1"/>
+            <rect x="12" y="46" width="8" height="14" rx="1"/>
+            <rect x="26" y="46" width="12" height="8" rx="1"/>
+            <rect x="26" y="60" width="8" height="14" rx="1"/>
+            <rect x="12" y="66" width="8" height="8" rx="1"/>
+            <rect x="84" y="46" width="10" height="8" rx="1"/>
+            <rect x="100" y="46" width="8" height="14" rx="1"/>
+            <rect x="84" y="60" width="12" height="12" rx="1"/>
+            <rect x="46" y="84" width="10" height="8" rx="1"/>
+            <rect x="62" y="84" width="14" height="8" rx="1"/>
+            <rect x="46" y="98" width="18" height="10" rx="1"/>
+            <rect x="70" y="98" width="8" height="10" rx="1"/>
+            <rect x="86" y="84" width="22" height="10" rx="1"/>
+            <rect x="94" y="98" width="14" height="10" rx="1"/>
+          </g>
+          <circle cx="60" cy="60" r="14" fill="#FDF8EE" stroke="#E89B2D" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="6" fill="#E89B2D"/>
+        </svg>
+      `;
+    }
+
+    function getDishSVG(svgKey) {
+      if (svgKey === "lahpet") {
+        return `
+          <svg viewBox="0 0 260 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="260" height="190" fill="#F8EFE0"/>
+            <circle cx="130" cy="96" r="76" fill="#FFFFFF" stroke="#E5D5C0" stroke-width="4"/>
+            <circle cx="130" cy="96" r="64" fill="#FAF7F2"/>
+            <circle cx="130" cy="96" r="52" fill="#4D5C31"/>
+            <circle cx="130" cy="96" r="46" fill="#5E6E3C"/>
+            <g fill="#F4C44E">
+              <circle cx="96" cy="78" r="4"/><circle cx="158" cy="76" r="4"/><circle cx="104" cy="122" r="4"/>
+              <circle cx="152" cy="120" r="4"/><circle cx="128" cy="56" r="3.5"/><circle cx="90" cy="102" r="3.5"/>
+            </g>
+            <g fill="#A85A32">
+              <ellipse cx="112" cy="64" rx="5.5" ry="3.5"/><ellipse cx="166" cy="98" rx="5.5" ry="3.5"/>
+              <ellipse cx="122" cy="134" rx="5.5" ry="3.5"/><ellipse cx="94" cy="112" rx="4.5" ry="3"/>
+            </g>
+            <path d="M106 88 C104 72 122 68 136 71 C152 74 158 88 152 102 C146 116 124 119 112 112 C102 106 107 96 106 88 Z" fill="#FFFFFF" stroke="#C98A32" stroke-width="3"/>
+            <circle cx="130" cy="94" r="14.5" fill="#FFA800"/>
+            <circle cx="125" cy="89" r="4" fill="#FFD166" opacity="0.85"/>
+            <ellipse cx="162" cy="124" rx="7.5" ry="3.2" transform="rotate(-35 162 124)" fill="#1E7E4E"/>
+            <ellipse cx="168" cy="116" rx="6.5" ry="2.8" transform="rotate(-65 168 116)" fill="#C62828"/>
+          </svg>
+        `;
+      }
+      if (svgKey === "friedrice") {
+        return `
+          <svg viewBox="0 0 260 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="260" height="190" fill="#F8EFE0"/>
+            <circle cx="130" cy="96" r="76" fill="#FFFFFF" stroke="#E5D5C0" stroke-width="4"/>
+            <circle cx="120" cy="98" r="49" fill="#E8B931"/>
+            <circle cx="120" cy="98" r="43" fill="#F2C94C"/>
+            <g fill="#9C6B30">
+              <circle cx="96" cy="84" r="5"/><circle cx="110" cy="70" r="5"/><circle cx="132" cy="76" r="5"/>
+              <circle cx="90" cy="106" r="5"/><circle cx="104" cy="122" r="5"/><circle cx="128" cy="128" r="5"/>
+              <circle cx="142" cy="110" r="5"/><circle cx="118" cy="98" r="5"/>
+            </g>
+            <circle cx="118" cy="96" r="16" fill="#A8551E" opacity="0.88"/>
+            <path d="M142 56 C154 48 174 54 176 70 C178 84 166 96 152 92 C138 88 134 64 142 56 Z" fill="#FFFFFF" stroke="#C98A32" stroke-width="2.6"/>
+            <circle cx="158" cy="72" r="11" fill="#FFA800"/>
+            <ellipse cx="162" cy="114" rx="13" ry="9" fill="#8C2D19"/>
+            <ellipse cx="154" cy="134" rx="8.5" ry="3.2" transform="rotate(-20 154 134)" fill="#1E7E4E"/>
+          </svg>
+        `;
+      }
+      if (svgKey === "omelette") {
+        return `
+          <svg viewBox="0 0 260 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="260" height="190" fill="#F8EFE0"/>
+            <circle cx="130" cy="96" r="76" fill="#FFFFFF" stroke="#E5D5C0" stroke-width="4"/>
+            <g stroke="#B87624" stroke-width="2.5">
+              <rect x="86" y="56" width="38" height="24" rx="9" transform="rotate(-15 105 68)" fill="#F9D56E"/>
+              <rect x="132" y="54" width="38" height="24" rx="9" transform="rotate(14 151 66)" fill="#F9D56E"/>
+              <rect x="78" y="88" width="38" height="24" rx="9" transform="rotate(-8 97 100)" fill="#FCE18A"/>
+              <rect x="114" y="84" width="38" height="24" rx="9" transform="rotate(8 133 96)" fill="#FCE18A"/>
+              <rect x="146" y="92" width="36" height="24" rx="9" transform="rotate(22 164 104)" fill="#F9D56E"/>
+              <rect x="96" y="118" width="38" height="24" rx="9" transform="rotate(-6 115 130)" fill="#F9D56E"/>
+              <rect x="134" y="118" width="38" height="24" rx="9" transform="rotate(12 153 130)" fill="#FCE18A"/>
+            </g>
+            <g fill="#1E7E4E">
+              <circle cx="100" cy="66" r="2.3"/><circle cx="148" cy="66" r="2.3"/><circle cx="94" cy="98" r="2.3"/>
+              <circle cx="132" cy="95" r="2.3"/><circle cx="162" cy="104" r="2.3"/><circle cx="114" cy="130" r="2.3"/>
+            </g>
+            <g fill="#E65100">
+              <circle cx="108" cy="70" r="2.1"/><circle cx="138" cy="98" r="2.1"/><circle cx="152" cy="130" r="2.1"/>
+            </g>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 260 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="190" fill="#F8EFE0"/>
+          <ellipse cx="130" cy="152" rx="68" ry="11" fill="#5D3A1A" opacity="0.12"/>
+          <path d="M74 126 L186 126 C186 142 170 148 130 148 C90 148 74 142 74 126 Z" fill="#E3A857" stroke="#8B5A2B" stroke-width="2.6"/>
+          <rect x="70" y="106" width="120" height="22" rx="10" fill="#6D3B24" stroke="#4A2511" stroke-width="2.5"/>
+          <path d="M72 106 L188 106 L172 122 L152 112 L130 124 L104 112 L84 120 Z" fill="#FFB300" stroke="#D98200" stroke-width="2"/>
+          <path d="M66 99 Q76 89 86 99 T106 99 T126 99 T146 99 T166 99 T192 99" fill="none" stroke="#43A047" stroke-width="8.5" stroke-linecap="round"/>
+          <rect x="78" y="85" width="104" height="10" rx="5" fill="#E53935"/>
+          <path d="M72 85 C72 44 188 44 188 85 Z" fill="#D98A36" stroke="#8B5A2B" stroke-width="2.6"/>
+          <g fill="#FDF8EE">
+            <ellipse cx="106" cy="60" rx="3.2" ry="1.7" transform="rotate(-20 106 60)"/>
+            <ellipse cx="124" cy="54" rx="3.2" ry="1.7"/>
+            <ellipse cx="144" cy="57" rx="3.2" ry="1.7" transform="rotate(15 144 57)"/>
+            <ellipse cx="158" cy="67" rx="3.2" ry="1.7" transform="rotate(25 158 67)"/>
+            <ellipse cx="94" cy="70" rx="3.2" ry="1.7" transform="rotate(-25 94 70)"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // MYANMAR TIME (UTC+6:30) LIVE OPEN / CLOSED CALCULATION
+    // =========================================================================
+    function getMyanmarHour() {
+      try {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const mmDate = new Date(utcMs + 6.5 * 3600000);
+        return mmDate.getHours();
+      } catch (err) {
+        return new Date().getHours();
+      }
+    }
+
+    // =========================================================================
+    // HASH ROUTING (#home & #menu)
+    // =========================================================================
+    function navigateTo(page) {
+      currentPage = page === "menu" ? "menu" : "home";
+      if (window.location.hash !== "#" + currentPage) {
+        history.replaceState(null, "", window.location.pathname + window.location.search + "#" + currentPage);
+      }
+
+      document.getElementById("page-home").classList.toggle("hidden", currentPage !== "home");
+      document.getElementById("page-menu").classList.toggle("hidden", currentPage !== "menu");
+
+      const desktopActive = "px-5 py-2 rounded-full text-sm font-bold transition bg-cinnamon text-cream shadow-sm";
+      const desktopIdle = "px-5 py-2 rounded-full text-sm font-bold transition text-mutedBrown hover:text-cinnamon hover:bg-cream";
+      const mobileActive = "flex-1 py-2.5 rounded-xl text-sm font-bold transition text-center bg-cinnamon text-cream shadow-sm";
+      const mobileIdle = "flex-1 py-2.5 rounded-xl text-sm font-bold transition text-center bg-surface text-mutedBrown border border-cinnamon/10";
+
+      document.getElementById("nav-btn-home").className = currentPage === "home" ? desktopActive : desktopIdle;
+      document.getElementById("nav-btn-menu").className = currentPage === "menu" ? desktopActive : desktopIdle;
+      document.getElementById("mob-btn-home").className = currentPage === "home" ? mobileActive : mobileIdle;
+      document.getElementById("mob-btn-menu").className = currentPage === "menu" ? mobileActive : mobileIdle;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace("#", "").toLowerCase();
+      navigateTo(h === "menu" ? "menu" : "home");
+    });
+
+    // =========================================================================
+    // RENDER PIPELINE
+    // =========================================================================
+    function renderAll() {
+      renderBrandingAndHome();
+      renderMenu();
+      renderAddonsSection();
+      updateOwnerToolbarUI();
+    }
+
+    function renderBrandingAndHome() {
+      const b = siteConfig.business;
+
+      const logoMarkup = b.customLogoDataUrl
+        ? `<img src="${b.customLogoDataUrl}" alt="${escapeHtml(b.nameEN)}" class="w-full h-full object-cover" />`
+        : getLogoSVG(b.nameEN, b.phone);
+
+      document.getElementById("nav-logo-container").innerHTML = logoMarkup;
+      document.getElementById("hero-logo-container").innerHTML = logoMarkup;
+
+      document.title = `${b.nameMM} | ${b.nameEN}`;
+      document.getElementById("nav-brand-mm").textContent = b.nameMM;
+      document.getElementById("nav-brand-en").textContent = b.nameEN;
+      document.getElementById("hero-title-mm").textContent = b.nameMM;
+      document.getElementById("hero-subtitle-en").textContent = b.nameEN;
+      document.getElementById("hero-tagline").textContent = b.tagline;
+      document.getElementById("hero-hours-badge").querySelector("span").textContent = b.openingHours;
+      document.getElementById("home-order-note").textContent = b.howToOrder;
+      document.getElementById("menu-how-to-order-text").textContent = b.howToOrder;
+      document.getElementById("footer-brand").textContent = `${b.nameMM} (${b.nameEN})`;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      // Live Open / Closed Badge (Myanmar Time UTC+6:30)
+      const mmHour = getMyanmarHour();
+      const openH = typeof b.openHour24 === "number" ? b.openHour24 : 16;
+      const closeH = typeof b.closeHour24 === "number" ? b.closeHour24 : 1;
+      const isOpen = openH > closeH
+        ? (mmHour >= openH || mmHour < closeH)
+        : (mmHour >= openH && mmHour < closeH);
+
+      const statusPill = document.getElementById("live-status-pill");
+      if (isOpen) {
+        statusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-availGreenBg text-availGreen";
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-availGreen animate-pulse"></span> Open Now`;
+      } else {
+        statusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-unavailRedBg text-unavailRed";
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-unavailRed"></span> Closed Now · Opens 4:00 PM`;
+      }
+
+      // Direct Contact Links
+      const cleanTel = "tel:" + String(b.phone || "").replace(/\s+/g, "");
+      document.getElementById("header-call-btn").href = cleanTel;
+      document.getElementById("hero-call-btn").href = cleanTel;
+      document.getElementById("hero-fb-btn").href = b.facebookUrl;
+      document.getElementById("hero-tt-btn").href = b.tiktokUrl;
+
+      document.getElementById("contact-phone-link").href = cleanTel;
+      document.getElementById("contact-phone-link").textContent = b.phone;
+      document.getElementById("contact-phone-btn").href = cleanTel;
+      document.getElementById("contact-fb-name").textContent = b.facebookName;
+      document.getElementById("contact-fb-link").href = b.facebookUrl;
+      document.getElementById("contact-tt-name").textContent = b.tiktokName;
+      document.getElementById("contact-tt-link").href = b.tiktokUrl;
+
+      document.getElementById("menu-strip-call").href = cleanTel;
+      document.getElementById("menu-strip-call-label").textContent = `Call ${b.phone}`;
+      document.getElementById("menu-strip-fb").href = b.facebookUrl;
+      document.getElementById("menu-strip-tt").href = b.tiktokUrl;
+
+      document.getElementById("bottom-call-link").href = cleanTel;
+      document.getElementById("bottom-call-link").textContent = `Call ${b.phone}`;
+      document.getElementById("bottom-fb-link").href = b.facebookUrl;
+      document.getElementById("bottom-tt-link").href = b.tiktokUrl;
+
+      // QR Code Card
+      document.getElementById("qr-image-container").innerHTML = b.customQrDataUrl
+        ? `<img src="${b.customQrDataUrl}" alt="Menu QR Code" class="w-full h-full object-contain rounded-xl" />`
+        : getQrSVG();
+
+      // Signature Dishes Preview (available highlights first)
+      const featured = [...siteConfig.menuItems]
+        .sort((a, b) => Number(b.available) - Number(a.available))
+        .slice(0, 4);
+
+      document.getElementById("home-featured-grid").innerHTML = featured.map(dish => {
+        const photo = dish.customImage
+          ? `<img src="${dish.customImage}" alt="${escapeHtml(dish.nameEN)}" class="w-full h-full object-cover" />`
+          : getDishSVG(dish.svgKey);
+
+        const badge = dish.available
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-availGreenBg text-availGreen shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-availGreen"></span>Available Now</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-unavailRedBg text-unavailRed shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-unavailRed"></span>Not Available Right Now</span>`;
+
+        return `
+          <div onclick="navigateTo('menu')" class="cursor-pointer group bg-surface rounded-2xl overflow-hidden shadow-card border border-cinnamon/10 hover:border-amberDuck/60 transition flex flex-col ${dish.available ? '' : 'opacity-70'}">
+            <div class="h-40 bg-cream relative overflow-hidden">
+              <div class="w-full h-full group-hover:scale-105 transition duration-300 ${dish.available ? '' : 'grayscale-[45%] opacity-75'}">${photo}</div>
+              <div class="absolute top-2.5 left-2.5">${badge}</div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="font-myanmar font-bold text-sm text-cinnamon line-clamp-1">${escapeHtml(dish.nameMM)}</div>
+                <div class="text-xs font-medium text-mutedBrown line-clamp-1 mt-0.5">${escapeHtml(dish.nameEN)}</div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-cinnamon/10 flex items-center justify-between">
+                <span class="font-extrabold text-sm text-amberDuck">${formatMMK(dish.price)}</span>
+                <span class="text-xs font-bold text-cinnamon group-hover:translate-x-0.5 transition">View Menu →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMenu() {
+      const searchVal = (document.getElementById("menu-search")?.value || "").toLowerCase().trim();
+
+      // Live Counters
+      const availDishes = siteConfig.menuItems.filter(d => d.available).length;
+      const availAddons = siteConfig.addons.filter(a => a.available).length;
+
+      document.getElementById("dishes-avail-counter").innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-availGreen"></span>
+        ${availDishes} ${availDishes === 1 ? "Dish" : "Dishes"} Available Now
+      `;
+      document.getElementById("addons-avail-counter").textContent = `${availAddons} ${availAddons === 1 ? "Add-on" : "Add-ons"} Available`;
+
+      // Availability Filter Toggle Styles
+      const toggleActive = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-cinnamon text-cream shadow-sm";
+      const toggleIdle = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-mutedBrown hover:text-cinnamon";
+      document.getElementById("avail-filter-all").className = !onlyAvailableFilter ? toggleActive : toggleIdle;
+      document.getElementById("avail-filter-only").className = onlyAvailableFilter ? toggleActive : toggleIdle;
+
+      // Category Pills
+      const categories = ["All"];
+      siteConfig.menuItems.forEach(item => {
+        if (item.category && !categories.includes(item.category)) {
+          categories.push(item.category);
+        }
+      });
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+
+      document.getElementById("menu-category-pills").innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button onclick="setCategoryFilter('${escapeJs(cat)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${isActive ? 'bg-amberDuck text-cinnamon shadow-sm' : 'bg-cream text-mutedBrown hover:bg-amberDuck/15 hover:text-cinnamon'}">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join("");
+
+      // Filter Dishes
+      const filtered = siteConfig.menuItems.filter(dish => {
+        if (onlyAvailableFilter && !dish.available) return false;
+        if (activeCategory !== "All" && dish.category !== activeCategory) return false;
+        if (searchVal) {
+          const text = `${dish.nameMM} ${dish.nameEN} ${dish.description} ${dish.category}`.toLowerCase();
+          if (!text.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("menu-showing-count").textContent = `Showing ${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+
+      // Layout Container Classes
+      const container = document.getElementById("menu-items-container");
+      const isList = siteConfig.layout.menuView === "list";
+      if (isList) {
+        container.className = "flex flex-col gap-4";
+      } else {
+        container.className = siteConfig.layout.gridCols === 3
+          ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          : "grid grid-cols-1 md:grid-cols-2 gap-6";
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-surface rounded-3xl p-10 text-center border border-cinnamon/10">
+            <p class="text-base font-bold text-cinnamon">No dishes match your current filter.</p>
+            <button onclick="resetMenuFilters()" class="mt-3 px-4 py-2 rounded-xl bg-amberDuck/20 hover:bg-amberDuck/35 text-cinnamon text-xs font-bold">Show All Dishes</button>
+          </div>
+        `;
+        return;
+      }
+
+      const editing = showOwnerControls();
+
+      container.innerHTML = filtered.map(dish => {
+        const photo = dish.customImage
+          ? `<img src="${dish.customImage}" alt="${escapeHtml(dish.nameEN)}" class="w-full h-full object-cover" />`
+          : getDishSVG(dish.svgKey);
+
+        const statusBadge = dish.available
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-availGreenBg text-availGreen shadow-sm"><span class="w-2 h-2 rounded-full bg-availGreen"></span>Available Now</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-unavailRedBg text-unavailRed shadow-sm"><span class="w-2 h-2 rounded-full bg-unavailRed"></span>Not Available Right Now</span>`;
+
+        const ownerBar = editing ? `
+          <div class="mt-4 pt-3 border-t border-dashed border-cinnamon/20 flex flex-wrap items-center justify-between gap-2 bg-cream/90 -mx-5 -mb-5 px-5 py-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-cinnamon">
+              <div class="relative inline-block w-10 h-5">
+                <input type="checkbox" ${dish.available ? "checked" : ""} onchange="toggleDishAvailability('${dish.id}')" class="toggle-checkbox sr-only" />
+                <div class="toggle-track block w-10 h-5 rounded-full bg-gray-300 transition">
+                  <div class="toggle-knob absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"></div>
+                </div>
+              </div>
+              <span>${dish.available ? "Available Now" : "Not Available"}</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openDishModal('${dish.id}')" class="px-3 py-1.5 rounded-lg bg-cinnamon text-cream text-xs font-bold hover:bg-cinnamon/90">Edit</button>
+              <button onclick="deleteDishById('${dish.id}')" class="px-2.5 py-1.5 rounded-lg bg-unavailRedBg text-unavailRed text-xs font-bold hover:bg-unavailRed hover:text-white transition">Delete</button>
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="bg-surface rounded-3xl overflow-hidden shadow-card border border-cinnamon/10 flex ${isList ? 'flex-col sm:flex-row' : 'flex-col'} transition ${dish.available ? 'hover:shadow-soft' : 'opacity-70'}">
+            <div class="${isList ? 'sm:w-56 h-48 sm:h-auto flex-shrink-0' : 'h-52'} bg-cream relative overflow-hidden">
+              <div class="w-full h-full ${dish.available ? '' : 'grayscale-[45%] opacity-75'}">${photo}</div>
+              <div class="absolute top-3 left-3">${statusBadge}</div>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface/90 backdrop-blur text-[11px] font-bold text-mutedBrown border border-cinnamon/10">${escapeHtml(dish.category)}</span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-myanmar text-lg font-bold text-cinnamon leading-snug">${escapeHtml(dish.nameMM)}</h3>
+                <div class="text-sm font-semibold text-amberDuck mt-0.5">${escapeHtml(dish.nameEN)}</div>
+                <p class="mt-2.5 text-xs sm:text-sm text-mutedBrown leading-relaxed">${escapeHtml(dish.description)}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-cinnamon/10 flex items-center justify-between gap-3">
+                <div class="text-lg font-extrabold text-cinnamon">${formatMMK(dish.price)}</div>
+                <span class="text-xs font-bold ${dish.available ? 'text-availGreen' : 'text-unavailRed'}">
+                  ${dish.available ? 'Order via Phone / Social' : 'Currently Unavailable'}
+                </span>
+              </div>
+
+              ${ownerBar}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAddonsSection() {
+      const editing = showOwnerControls();
+      const container = document.getElementById("addons-list-container");
+
+      container.innerHTML = siteConfig.addons.map(addon => {
+        const badge = addon.available
+          ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-availGreenBg text-availGreen"><span class="w-1.5 h-1.5 rounded-full bg-availGreen"></span>Available Now</span>`
+          : `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-unavailRedBg text-unavailRed"><span class="w-1.5 h-1.5 rounded-full bg-unavailRed"></span>Not Available Right Now</span>`;
+
+        const ownerBar = editing ? `
+          <div class="mt-3 pt-2.5 border-t border-dashed border-cinnamon/20 flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-cinnamon">
+              <div class="relative inline-block w-9 h-5">
+                <input type="checkbox" ${addon.available ? "checked" : ""} onchange="toggleAddonAvailability('${addon.id}')" class="toggle-checkbox sr-only" />
+                <div class="toggle-track block w-9 h-5 rounded-full bg-gray-300 transition">
+                  <div class="toggle-knob absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"></div>
+                </div>
+              </div>
+              <span>${addon.available ? "On" : "Off"}</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openAddonModal('${addon.id}')" class="px-2.5 py-1 rounded-lg bg-cinnamon text-cream text-xs font-bold">Edit</button>
+              <button onclick="deleteAddonById('${addon.id}')" class="px-2 py-1 rounded-lg bg-unavailRedBg text-unavailRed text-xs font-bold hover:bg-unavailRed hover:text-white transition">Delete</button>
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <div class="p-4 rounded-2xl border border-cinnamon/10 bg-cream/60 flex flex-col justify-between transition ${addon.available ? '' : 'opacity-65'}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-cinnamon">${escapeHtml(addon.nameEN)}</div>
+                <div class="font-myanmar text-xs font-medium text-mutedBrown mt-0.5">${escapeHtml(addon.nameMM)}</div>
+              </div>
+              <span class="font-extrabold text-sm text-amberDuck whitespace-nowrap">+${formatMMK(addon.price)}</span>
+            </div>
+            <div class="mt-3.5">${badge}</div>
+            ${ownerBar}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderMenu();
+    }
+
+    function setAvailabilityFilter(onlyAvail) {
+      onlyAvailableFilter = onlyAvail;
+      renderMenu();
+    }
+
+    function resetMenuFilters() {
+      document.getElementById("menu-search").value = "";
+      activeCategory = "All";
+      onlyAvailableFilter = false;
+      renderMenu();
+    }
+
+    // =========================================================================
+    // OWNER EDIT MODE ACTIONS (?edit=1 ONLY)
+    // =========================================================================
+    function updateOwnerToolbarUI() {
+      const toolbar = document.getElementById("owner-toolbar");
+      toolbar.classList.toggle("hidden", !isEditMode);
+
+      const previewBtn = document.getElementById("preview-customer-btn");
+      const previewHint = document.getElementById("preview-status-hint");
+      if (isPreviewingCustomer) {
+        previewBtn.textContent = "Back to Editing";
+        previewHint.classList.remove("hidden");
+      } else {
+        previewBtn.textContent = "Preview as Customer";
+        previewHint.classList.add("hidden");
+      }
+    }
+
+    function toggleCustomerPreview() {
+      isPreviewingCustomer = !isPreviewingCustomer;
+      renderAll();
+    }
+
+    function toggleDishAvailability(dishId) {
+      const dish = siteConfig.menuItems.find(d => d.id === dishId);
+      if (!dish) return;
+      dish.available = !dish.available;
+      renderAll();
+      showToast(`${dish.nameMM}: ${dish.available ? "Available Now" : "Not Available Right Now"}`);
+    }
+
+    function toggleAddonAvailability(addonId) {
+      const addon = siteConfig.addons.find(a => a.id === addonId);
+      if (!addon) return;
+      addon.available = !addon.available;
+      renderMenu();
+      renderAddonsSection();
+      showToast(`${addon.nameEN}: ${addon.available ? "Available Now" : "Not Available Right Now"}`);
+    }
+
+    // Business Modal
+    function openBusinessModal() {
+      const b = siteConfig.business;
+      document.getElementById("edit-biz-mm").value = b.nameMM || "";
+      document.getElementById("edit-biz-en").value = b.nameEN || "";
+      document.getElementById("edit-biz-tagline").value = b.tagline || "";
+      document.getElementById("edit-biz-hours").value = b.openingHours || "";
+      document.getElementById("edit-biz-phone").value = b.phone || "";
+      document.getElementById("edit-biz-how-to-order").value = b.howToOrder || "";
+      document.getElementById("edit-biz-fb-name").value = b.facebookName || "";
+      document.getElementById("edit-biz-fb-url").value = b.facebookUrl || "";
+      document.getElementById("edit-biz-tt-name").value = b.tiktokName || "";
+      document.getElementById("edit-biz-tt-url").value = b.tiktokUrl || "";
+      document.getElementById("edit-biz-logo-file").value = "";
+      document.getElementById("edit-biz-qr-file").value = "";
+      document.getElementById("business-modal").classList.remove("hidden");
+    }
+
+    function saveBusinessModal() {
+      const b = siteConfig.business;
+      b.nameMM = document.getElementById("edit-biz-mm").value.trim() || b.nameMM;
+      b.nameEN = document.getElementById("edit-biz-en").value.trim() || b.nameEN;
+      b.tagline = document.getElementById("edit-biz-tagline").value.trim();
+      b.openingHours = document.getElementById("edit-biz-hours").value.trim();
+      b.phone = document.getElementById("edit-biz-phone").value.trim() || b.phone;
+      b.howToOrder = document.getElementById("edit-biz-how-to-order").value.trim();
+      b.facebookName = document.getElementById("edit-biz-fb-name").value.trim();
+      b.facebookUrl = document.getElementById("edit-biz-fb-url").value.trim();
+      b.tiktokName = document.getElementById("edit-biz-tt-name").value.trim();
+      b.tiktokUrl = document.getElementById("edit-biz-tt-url").value.trim();
+      renderBrandingAndHome();
+      closeModal("business-modal");
+      showToast("Business details updated — click Export index.html to publish.");
+    }
+
+    // Client-side image compression for lightweight exported index.html
+    function handleCompressedImageUpload(event, targetType) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = targetType === "dish" ? 800 : 480;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const mime = (targetType === "logo" || targetType === "qr") && file.type === "image/png"
+            ? "image/png"
+            : "image/jpeg";
+          const compressedDataUrl = canvas.toDataURL(mime, 0.82);
+
+          if (targetType === "logo") {
+            siteConfig.business.customLogoDataUrl = compressedDataUrl;
+            renderBrandingAndHome();
+            showToast("Custom logo uploaded!");
+          } else if (targetType === "qr") {
+            siteConfig.business.customQrDataUrl = compressedDataUrl;
+            renderBrandingAndHome();
+            showToast("Custom QR code uploaded!");
+          } else if (targetType === "dish") {
+            document.getElementById("edit-dish-photo-url").value = compressedDataUrl;
+            showToast("Photo compressed & ready — click Save Dish.");
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomAsset(type) {
+      if (type === "logo") siteConfig.business.customLogoDataUrl = "";
+      if (type === "qr") siteConfig.business.customQrDataUrl = "";
+      renderBrandingAndHome();
+      showToast("Restored default graphic.");
+    }
+
+    // Layout Modal
+    function openLayoutModal() {
+      syncLayoutModalUI();
+      document.getElementById("layout-modal").classList.remove("hidden");
+    }
+
+    function setLayoutOption(key, val) {
+      siteConfig.layout[key] = val;
+      syncLayoutModalUI();
+      renderMenu();
+    }
+
+    function syncLayoutModalUI() {
+      const l = siteConfig.layout;
+      const active = "py-2.5 rounded-xl border font-bold text-xs transition border-cinnamon bg-cinnamon text-cream";
+      const idle = "py-2.5 rounded-xl border font-bold text-xs transition border-cinnamon/15 bg-cream text-mutedBrown";
+      document.getElementById("layout-view-grid").className = l.menuView === "grid" ? active : idle;
+      document.getElementById("layout-view-list").className = l.menuView === "list" ? active : idle;
+      document.getElementById("layout-col-2").className = l.gridCols === 2 ? active : idle;
+      document.getElementById("layout-col-3").className = l.gridCols === 3 ? active : idle;
+    }
+
+    // Dish Modal
+    function openDishModal(dishId) {
+      const isNew = !dishId;
+      const dish = isNew
+        ? { id: "", nameMM: "", nameEN: "", description: "", price: 4500, category: "Rice Dishes", available: true, customImage: "" }
+        : siteConfig.menuItems.find(d => d.id === dishId);
+
+      document.getElementById("dish-modal-title").textContent = isNew ? "Add New Dish" : "Edit Dish";
+      document.getElementById("edit-dish-id").value = dish.id;
+      document.getElementById("edit-dish-mm").value = dish.nameMM;
+      document.getElementById("edit-dish-en").value = dish.nameEN;
+      document.getElementById("edit-dish-desc").value = dish.description;
+      document.getElementById("edit-dish-price").value = dish.price;
+      document.getElementById("edit-dish-cat").value = dish.category;
+      document.getElementById("edit-dish-photo-url").value = dish.customImage || "";
+      document.getElementById("edit-dish-photo-file").value = "";
+      document.getElementById("edit-dish-available").checked = dish.available;
+      document.getElementById("delete-dish-btn").classList.toggle("hidden", isNew);
+      document.getElementById("dish-modal").classList.remove("hidden");
+    }
+
+    function saveDishModal() {
+      const id = document.getElementById("edit-dish-id").value;
+      const payload = {
+        nameMM: document.getElementById("edit-dish-mm").value.trim() || "New Dish",
+        nameEN: document.getElementById("edit-dish-en").value.trim(),
+        description: document.getElementById("edit-dish-desc").value.trim(),
+        price: parseInt(document.getElementById("edit-dish-price").value, 10) || 0,
+        category: document.getElementById("edit-dish-cat").value.trim() || "Rice Dishes",
+        customImage: document.getElementById("edit-dish-photo-url").value.trim(),
+        available: document.getElementById("edit-dish-available").checked
+      };
+
+      if (id) {
+        const existing = siteConfig.menuItems.find(d => d.id === id);
+        if (existing) Object.assign(existing, payload);
+      } else {
+        siteConfig.menuItems.push({ id: "dish-" + Date.now(), svgKey: "lahpet", ...payload });
+      }
+
+      renderAll();
+      closeModal("dish-modal");
+      showToast("Dish saved!");
+    }
+
+    function deleteDishById(id) {
+      siteConfig.menuItems = siteConfig.menuItems.filter(d => d.id !== id);
+      renderAll();
+      showToast("Dish removed.");
+    }
+
+    // Add-on Modal
+    function openAddonModal(addonId) {
+      const isNew = !addonId;
+      const addon = isNew
+        ? { id: "", nameEN: "", nameMM: "", price: 1000, available: true }
+        : siteConfig.addons.find(a => a.id === addonId);
+
+      document.getElementById("addon-modal-title").textContent = isNew ? "Add New Add-on" : "Edit Add-on";
+      document.getElementById("edit-addon-id").value = addon.id;
+      document.getElementById("edit-addon-en").value = addon.nameEN;
+      document.getElementById("edit-addon-mm").value = addon.nameMM;
+      document.getElementById("edit-addon-price").value = addon.price;
+      document.getElementById("edit-addon-available").checked = addon.available;
+      document.getElementById("delete-addon-btn").classList.toggle("hidden", isNew);
+      document.getElementById("addon-modal").classList.remove("hidden");
+    }
+
+    function saveAddonModal() {
+      const id = document.getElementById("edit-addon-id").value;
+      const payload = {
+        nameEN: document.getElementById("edit-addon-en").value.trim() || "Add-on",
+        nameMM: document.getElementById("edit-addon-mm").value.trim(),
+        price: parseInt(document.getElementById("edit-addon-price").value, 10) || 0,
+        available: document.getElementById("edit-addon-available").checked
+      };
+
+      if (id) {
+        const existing = siteConfig.addons.find(a => a.id === id);
+        if (existing) Object.assign(existing, payload);
+      } else {
+        siteConfig.addons.push({ id: "addon-" + Date.now(), ...payload });
+      }
+
+      renderMenu();
+      renderAddonsSection();
+      closeModal("addon-modal");
+      showToast("Add-on saved!");
+    }
+
+    function deleteAddonById(id) {
+      siteConfig.addons = siteConfig.addons.filter(a => a.id !== id);
+      renderMenu();
+      renderAddonsSection();
+      showToast("Add-on removed.");
+    }
+
+    // =========================================================================
+    // CLEAN STANDALONE EXPORT (index.html)
+    // Guarantees ZERO visible edit banners, ZERO edit controls, and updated JSON
+    // embedded cleanly inside <script id="site-data" type="application/json">.
+    // =========================================================================
+    function exportIndexHTML() {
+      try {
+        const prevEdit = isEditMode;
+        const prevPreview = isPreviewingCustomer;
+        const prevSearch = document.getElementById("menu-search").value;
+
+        // 1. Temporarily render the exact clean public state
+        ["business-modal", "layout-modal", "dish-modal", "addon-modal"].forEach(closeModal);
+        document.getElementById("menu-search").value = "";
+        isEditMode = false;
+        isPreviewingCustomer = false;
+        renderAll();
+
+        // 2. Embed updated JSON cleanly into <script id="site-data">
+        const dataScriptEl = document.getElementById("site-data");
+        const safeJson = JSON.stringify(siteConfig, null, 2).replace(/<\/script/gi, "<\\/script");
+        dataScriptEl.textContent = "\n" + safeJson + "\n  ";
+
+        // 3. Serialize clean HTML document
+        const finalHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+        // 4. Download as index.html
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "index.html";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        // 5. Restore owner editor view
+        document.getElementById("menu-search").value = prevSearch;
+        isEditMode = prevEdit;
+        isPreviewingCustomer = prevPreview;
+        renderAll();
+
+        showToast("Exported clean index.html — ready for GitHub Pages!");
+      } catch (err) {
+        console.error("Export failed:", err);
+        showToast("Export failed. Please try again.");
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function formatMMK(num) {
+      return Number(num || 0).toLocaleString("en-US") + " MMK";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function copyPhoneNumber() {
+      const phone = siteConfig.business.phone;
+      const textarea = document.createElement("textarea");
+      textarea.value = phone;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Copied ${phone}!`);
+      } catch (err) {
+        showToast("Please copy the phone number manually.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Unlock Owner Edit Mode ONLY if ?edit=1 is explicitly in the URL
+      isEditMode = hasEditParam;
+      renderAll();
+
+      const initialHash = window.location.hash.replace("#", "").toLowerCase();
+      navigateTo(initialHash === "menu" ? "menu" : "home");
+    });
+  </script>
+</body>
+</html>
